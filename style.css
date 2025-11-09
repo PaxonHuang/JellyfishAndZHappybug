@@ -1,0 +1,428 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-attachment: fixed;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 背景爱心 */
+.hearts-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* 多个背景爱心 */
+.hearts-background .heart-bg {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 182, 193, 0.4);
+    transform: rotate(-45deg);
+    animation: float 4s infinite ease-in-out;
+}
+
+.hearts-background .heart-bg::before,
+.hearts-background .heart-bg::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 182, 193, 0.4);
+    border-radius: 50%;
+}
+
+.hearts-background .heart-bg::before {
+    top: -10px;
+    left: 0;
+}
+
+.hearts-background .heart-bg::after {
+    top: 0;
+    left: 10px;
+    border-radius: 0 20px 0 20px;
+}
+
+.heart-bg-1 { top: 15%; left: 85%; animation-delay: 0s; }
+.heart-bg-2 { top: 75%; left: 15%; animation-delay: 1s; }
+.heart-bg-3 { top: 80%; left: 80%; animation-delay: 2s; }
+.heart-bg-4 { top: 25%; left: 20%; animation-delay: 0.5s; }
+.heart-bg-5 { top: 60%; left: 70%; animation-delay: 1.5s; }
+
+/* 主要内容区域 */
+.content {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1.5s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #ff6b9d;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 爱心动画 */
+.heart-animation {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    animation: heartbeat 1.2s infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.7));
+}
+
+.heart:before,
+.heart:after {
+    position: absolute;
+    content: "";
+    left: 50px;
+    top: 0;
+    width: 50px;
+    height: 80px;
+    background: #ff6b9d;
+    border-radius: 50px 50px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+    box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+    box-shadow: inset 5px -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 消息框 */
+.message-box {
+    margin: 30px 0;
+}
+
+.message-text {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.love-message {
+    font-size: 1.4rem;
+    color: #ff6b9d;
+    font-weight: bold;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.reveal-btn {
+    background: linear-gradient(45deg, #ff6b9d, #ff8e53);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.reveal-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+}
+
+.reveal-btn:active {
+    transform: translateY(1px);
+}
+
+.reveal-btn.clicked {
+    background: linear-gradient(45deg, #ff8e53, #ff6b9d);
+    box-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+}
+
+.reveal-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.reveal-btn:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(50, 50);
+        opacity: 0;
+    }
+}
+
+/* 特殊消息区域 */
+.special-message {
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+    border-radius: 15px;
+    display: none;
+    animation: slideIn 0.8s ease-out;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.special-message p {
+    font-size: 1.3rem;
+    color: #ff6b9d;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* 动画效果 */
+@keyframes heartbeat {
+    0% {
+        transform: scale(1) rotate(-45deg);
+        opacity: 0.9;
+    }
+    5% {
+        transform: scale(1.1) rotate(-45deg);
+    }
+    10% {
+        transform: scale(1) rotate(-45deg);
+    }
+    15% {
+        transform: scale(1.2) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1) rotate(-45deg);
+    }
+    100% {
+        transform: scale(1) rotate(-45deg);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(-45deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(-45deg);
+    }
+    100% {
+        transform: translateY(0) rotate(-45deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .content {
+        padding: 25px 20px;
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    .title {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .heart {
+        width: 80px;
+        height: 70px;
+    }
+    
+    .heart:before,
+    .heart:after {
+        left: 40px;
+        width: 40px;
+        height: 65px;
+    }
+    
+    .heart:after {
+        left: 0;
+    }
+    
+    .message-text {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    
+    .love-message {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+    }
+    
+    .special-message {
+        padding: 15px;
+        margin-top: 20px;
+    }
+    
+    .special-message p {
+        font-size: 1.1rem;
+    }
+    
+    .reveal-btn {
+        padding: 14px 28px;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .content {
+        padding: 20px 15px;
+    }
+    
+    .title {
+        font-size: 1.7rem;
+        margin-bottom: 15px;
+    }
+    
+    .heart {
+        width: 60px;
+        height: 55px;
+    }
+    
+    .heart:before,
+    .heart:after {
+        left: 30px;
+        width: 30px;
+        height: 50px;
+    }
+    
+    .message-text {
+        font-size: 1rem;
+    }
+    
+    .love-message {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+    
+    .special-message p {
+        font-size: 1rem;
+    }
+    
+    .reveal-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 320px) {
+    .content {
+        padding: 15px 10px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .heart {
+        width: 50px;
+        height: 45px;
+    }
+    
+    .heart:before,
+    .heart:after {
+        left: 25px;
+        width: 25px;
+        height: 40px;
+    }
+    
+    .message-text {
+        font-size: 0.9rem;
+    }
+    
+    .love-message {
+        font-size: 1rem;
+    }
+    
+    .special-message p {
+        font-size: 0.9rem;
+    }
+    
+    .reveal-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
