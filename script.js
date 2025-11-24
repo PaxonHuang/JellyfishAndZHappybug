@@ -4,14 +4,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const revealBtn = document.getElementById('revealBtn');
     const specialMessage = document.getElementById('specialMessage');
     
-    // 安全检查：如果关键元素不存在则不继续执行（防止页面报错）
-    if (!revealBtn || !specialMessage) {
-        return;
-    }
-    
-    // 确保特殊消息初始为隐藏（以防 HTML/CSS 未设置）
-    specialMessage.style.display = 'none';
-    
     // 创建背景爱心
     createBackgroundHearts();
     
@@ -52,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
             heart.style.left = Math.random() * 100 + '%';
             heart.style.top = Math.random() * 100 + '%';
             
-            // 隨机动画延迟
+            // 随机动画延迟
             heart.style.animationDelay = Math.random() * 4 + 's';
             
             background.appendChild(heart);

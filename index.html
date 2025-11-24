@@ -1,32 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>Reveal 我的心意</title>
-	<style>
-		/* 简单页面布局，保持最小化以便直接部署 */
-		html,body { height:100%; margin:0; font-family: Arial, Helvetica, sans-serif; background:#fff7fb; }
-		.container { position:relative; min-height:100vh; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; padding:20px; }
-		.hearts-background { position:absolute; inset:0; pointer-events:none; z-index:0; }
-		#revealBtn { z-index:10; padding:12px 20px; border-radius:6px; border:none; background:#ff6b9d; color:#fff; cursor:pointer; font-size:16px; box-shadow:0 4px 12px rgba(0,0,0,0.12); }
-		#specialMessage { display:none; z-index:10; margin-top:20px; max-width:720px; text-align:center; color:#333; background:rgba(255,255,255,0.85); padding:16px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
-		.heart-bg { position:absolute; width:30px; height:30px; transform:rotate(-45deg); background:linear-gradient(45deg,#ff6b9d,#ff8e53); border-radius:6px; animation:float 6s ease-in-out infinite; opacity:0.9; }
-	</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱心表白</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<div class="container">
-		<div class="hearts-background"></div>
-
-		<button id="revealBtn">点击 reveal 我的心意</button>
-
-		<div id="specialMessage" aria-live="polite">
-			<p>你是我心中最温柔的光。</p>
-			<p>感谢你一直以来的陪伴与鼓励。</p>
-		</div>
-	</div>
-
-	<!-- 引入现有脚本（确保与 script.js 同目录） -->
-	<script src="./script.js"></script>
+    <div class="container">
+        <!-- 背景爱心 -->
+        <div class="hearts-background"></div>
+        
+        <!-- 主要内容 -->
+        <div class="content">
+            <h1 class="title">致最倔最软糯的ZSM同学🪼：</h1>
+            
+            <div class="heart-animation">
+                <div class="heart"></div>
+            </div>
+            
+            <div class="message-box">
+                <p class="message-text">在这个犇二的日子里：</p>
+                <p class="love-message">有人说 人无法同时拥有青春和对青春的感受，<br>但是，只要我们向前看别回头<br>在成长面前，这貌似并不是值得思考的问题</p>
+                <button class="reveal-btn" id="revealBtn">点击 reveal wish</button>
+            </div>
+            
+            <div class="special-message" id="specialMessage">
+                <p>嘎！</p>
+                <p>🪼🐛永远鲜活、永远热烈</p>
+                <p>ZSM生日快快快快快快快快乐！</p>
+            
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
 </body>
 </html>
